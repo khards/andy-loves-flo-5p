@@ -28,3 +28,5 @@ For private, home and preservation use. Andy Loves Flo, its program and its soun
 ## Credits
 
 Decoding, ROM changes and write-up by [Keith Hards](https://pennyfalls.com).
+
+This is for home use only. Andy Loves Flo, its program and its sounds are the work of their original makers. The author of this work has no connection with Barcrest, BWB, or any other company that made or sold the game.
