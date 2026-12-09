@@ -4,8 +4,9 @@ A modified program ROM for the Barcrest/BWB MPU4 fruit machine **Andy Loves Flo*
 
 AL4 5.1 is the 5p program AL4 2.1 changed for a cabinet whose glass shows **10p 20p 40p 60p £1** with a **£5** jackpot
 panel, and which pays out from a **10p tube and a £1 tube** (the tube setup of the 2p machine). It also raises the heart streak's
-values and how often it starts when the machine is behind. The aim: a player who chases the hearts gets the 84% setting back
-over a long session, a careless player gets less, and nobody can beat it (measurements in `docs/how-it-works.md`, section 7).
+values and how often it starts when the machine is behind. Measured in MAME at the default 84% (4 × 5,000 plays
+each): a player who chases the hearts gets **84%**, held at the setting; a careless player about **80%**; nobody gets ahead of
+the setting for long (`docs/how-it-works.md`, section 7).
 
 | File | |
 |---|---|

@@ -206,7 +206,27 @@ With the account pinned: heart player in band 1 57% (below 84%: the cap works); 
 84%, so the account drifted down for everyone. A 2,000-play run swings about ±10 points on luck alone (one play can pay 128
 times its stake). AL4 5.1 doubles the band 0 streak entry to lift band 0 above 84% for a heart player.
 
-**AL4 5.1:** being measured (4 × 5,000 plays per player type, about ±3 points); this section will be updated with the results.
+**AL4 5.1** (this ROM). 4 × 5,000 plays per player, at the default 84%:
+
+| Player | Payback (4 runs) | Mean | A win every | Streak every | Streak share of stake | Account at 5,000 plays |
+|---|---|---|---|---|---|---|
+| Hearts | 84%, 84%, 84%, 85% | **84%** | 18-20 plays | 69-81 plays | 43-49% | −£0.77 to +£1.92 (held at the line) |
+| Plain | 76%, 80%, 81%, 82% | **80%** | 18-19 plays | 78-85 plays | 35-41% | −£4 to −£19 (drifting down) |
+
+- **The skilful player gets the setting, and no more.** All four heart runs ended within £2 of the 84% line. The most any heart
+  run was ever ahead of it was £5.52, briefly. The machine spent about half its time in band 0, a fifth in band 1, and the rest in
+  the higher bands.
+- **The careless player gets less**: about 80%, with the account sliding down in two of the four runs.
+- Across 20,000 heart plays: 268 streaks (one every 75 plays): 179 mixed (average £1.14), 44 two red (average £2.15, up to
+  £5.40) and 45 two blue (average £3.52, up to £6.40).
+
+Amounts credited, heart player, 20,000 plays (a streak usually credits its total at once):
+
+| 10p | 20p | 40p | 60p | £1 | £1.40 | £2 | £2.40 | £3 | £3.40 | £3.80 | £4 | £5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 211 | 146 | 189 | 89 | 211 | 78 | 36 | 35 | 20 | 4 | 3 | 24 | 1 |
+
+A win (any amount) comes about once every 19 plays; the longest wait seen without one was 158 plays.
 
 ## 8. Before relying on it in a cabinet
 
