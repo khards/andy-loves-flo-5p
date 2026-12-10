@@ -142,7 +142,7 @@ the same play. So a streak never pays more than its largest step on any one play
 | Scripts of 1 / 2 / 3 steps (plays) | 103 / 43 / 4 | the same scripts |
 | Largest step (most on one play) | £4 | **£4** |
 | Largest streak | £8.80 (script 134: 80p, £4, £4) | **£8.00** (script 134: £2, £3, £3) |
-| Streaks over £5 | 2 of 150 scripts | 10 of 150, all of them 2 or 3 plays |
+| Streaks over £5 | 3 of 150 scripts | 11 of 150, all of them 2 or 3 plays |
 
 The £5 line jackpot remains the most the machine pays on a single play.
 
