@@ -256,3 +256,49 @@ The program ROM is 64K: burn it to a 27C512. The sound ROM is unchanged.
 
 This build is for private, home or preservation use. A machine that takes money from the public must meet the rules for its
 category, and this ROM has not been tested against them.
+
+## 9. Known issue: streak and feature wins don't pay what the glass shows
+
+**Found in play-testing (MAME, 2026-12-10):** during a streak, mixed 7s (10p on the glass) paid **£1.00**.
+
+**Why.** The program has two prize tables:
+
+- the **line ladder** (`$5FD4`), used for ordinary line wins;
+- a **symbol value map** (word `:77B7`), used only for **streak steps** and for wins given by the **nudge features** (NUDGE UP,
+  HOLD ALL FOR ONE, STEP WIN, SUPER HOLD and the like).
+
+In stock AL4 2.1 the two are identical, so every win pays what the glass shows. AL4 5.1 set the line ladder to the glass
+(10p 20p 40p 60p £1 £5) but set the symbol value map to £1, £1.40, £2.40, £2, £3, £4, so streaks would pay enough to reach 84%
+(section 4, "What a streak pays"). So in a streak or a feature-given win, the reels show a symbol and pay a different amount:
+
+| Glass position (symbol bit) | 01 (mixed 7s) | 02 | 04 | 08 | 10 (blue 7s) | 20 (red 7s) |
+|---|---|---|---|---|---|---|
+| Glass / line ladder | 10p | 20p | 40p | 60p | £1 | £5 |
+| AL4 5.1 streak and feature pay | £1 | £1.40 | £2.40 | £2 | £3 | £4 |
+
+The payback figures in section 7 are correct for the ROM as it is. Only the amount shown does not match the amount paid.
+
+**The fix (a future AL4 5.2, not built):**
+
+1. Set the symbol value map back to the glass: `$A63F` and `$77C4` 10 -> 1, `$77D4` 14 -> 2, `$77E4` 24 -> 4, `$77F4` 20 -> 6,
+   `$7804` 30 -> 10 (10p units). Change its partners with it:
+   - the check list at `$9F30`, which must list the same values in bit order, or the machine locks with `WIN VAL COCKUP`;
+   - the reverse map `:7859` (value -> symbol, used by the features; its literals are still the stock 4 8 A 14 28);
+   - the jackpot constant `?6B76` (£4 -> £5), used by `:77B7`, `:7859`, `:9FA4`, `:A7D4` and `:AFFB`.
+2. Test a £5 award inside a streak in MAME before anything else. The program treats values above £4 (`CLIT 28 >`, in ten
+   places) as heart markers, so a £5 step may be mistaken for one.
+3. Rewrite the 150 streak scripts (pointer table `$9847`) using glass wins, one win per play, keeping each colour's 5.1
+   average (£1.12 / £2.12 / £3.83), so the 84% tuning roughly holds. They can move to the free space at `$CEAE`-`$FE50`
+   (about 12 KB), so their length is not a limit.
+4. Measure again (4 × 5,000 plays each for the heart player and the careless player). The features will also pay glass
+   values, which lowers the payback, so band 0's streak entry (section 4) may need raising again.
+
+**The choice still to make: the shape of a streak.** Each extra step is one more play, and each play takes a 5p stake.
+
+| Option | What a streak looks like | Length | Notes |
+|---|---|---|---|
+| A. Mostly £1 wins | blue 7s £1 steps, a small win or two mixed in; a red 7s £5 in some two-blue streaks | 1-5 plays | short, close to how 5.1 feels; needs the £5 test (step 2) |
+| B. Climbing the ladder | runs of 10p, 20p, 40p, 60p, £1 | about 5-10 plays | long, many small wins; costs the player more stakes per streak |
+| C. Leave it | as AL4 5.1 | 1-3 plays | the reels and the glass disagree during streaks and features |
+
+Option A is the recommendation if the issue needs fixing.

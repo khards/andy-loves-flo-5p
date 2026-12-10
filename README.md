@@ -24,6 +24,9 @@ checksum differs, which is expected).
 **On a machine:** read section 8 of `docs/how-it-works.md` first. The first boot clears battery RAM, and which tube pays which
 coin must be checked on the cabinet, because MAME does not model the tubes.
 
+**Known issue:** during a streak, or a win given by a nudge feature, the prize paid does not match the glass (mixed 7s pay £1, not
+10p). Payback is unaffected. Section 9 of `docs/how-it-works.md` explains the cause and the options for a fix.
+
 For private, home and preservation use. Andy Loves Flo, its program and its sounds are the work of their original makers.
 
 ## Credits
