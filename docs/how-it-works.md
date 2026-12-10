@@ -13,7 +13,8 @@ reading the code but has not been proven by a test, it says so.
 |---|---|---|
 | Stake | 5p | 5p |
 | Line prizes (the ladder) | 40p 80p £1 £2 £4 £4 | **10p 20p 40p 60p £1 £5** |
-| Heart streak, per colour | 40p-£1 / 40p-£4.80 / 40p-£8.80 | **£1-£2.40 / £1-£5.40 / £1-£8.00** |
+| Heart streak total, per colour (over 1-3 plays) | 40p-£1 / 40p-£4.80 / 40p-£8.80 | **£1-£2.40 / £1-£5.40 / £1-£8.00** |
+| Most paid on one play | £4 | **£5** (the line jackpot; a streak play pays at most £4) |
 | Streak entry, band 0 | 4% / 4% / 8% | **40% / 40% / 80%** (× the play-counter draw, section 4) |
 | Payout tubes (cash) | 20p and £1 | **10p and £1** |
 | Percentage | 70-98% by key or DIL switch, default 84% | unchanged |
@@ -131,6 +132,20 @@ Each award bit pays a fixed amount:
 | Stock | 40p | 80p | £1 | £2 | £4 | £4 |
 | AL4 5.1 | **£1** | **£1.40** | **£2.40** | £2 | **£3** | £4 |
 
+**Each step is one play.** The first step pays on the play that won the marker; every further step is paid on the next play,
+which takes a stake (5p) from the credits like any other play, with the feature lamps lit (seen in MAME: a £6.40 streak, script
+108, paid £2.40 on the marker play and £4 on the next, and credits fell by one between them). A step with two awards pays both on
+the same play. So a streak never pays more than its largest step on any one play:
+
+| | Stock | AL4 5.1 |
+|---|---|---|
+| Scripts of 1 / 2 / 3 steps (plays) | 103 / 43 / 4 | the same scripts |
+| Largest step (most on one play) | £4 | **£4** |
+| Largest streak | £8.80 (script 134: 80p, £4, £4) | **£8.00** (script 134: £2, £3, £3) |
+| Streaks over £5 | 2 of 150 scripts | 10 of 150, all of them 2 or 3 plays |
+
+The £5 line jackpot remains the most the machine pays on a single play.
+
 A streak pays the sum of its steps. Over the 50 scripts of each colour:
 
 | Marker | Stock: least / average / most | AL4 5.1: least / average / most |
@@ -220,7 +235,7 @@ times its stake). AL4 5.1 doubles the band 0 streak entry to lift band 0 above 8
 - Across 20,000 heart plays: 268 streaks (one every 75 plays): 179 mixed (average £1.14), 44 two red (average £2.15, up to
   £5.40) and 45 two blue (average £3.52, up to £6.40).
 
-Amounts credited, heart player, 20,000 plays (a streak usually credits its total at once):
+Amounts credited on one play, heart player, 20,000 plays (a streak of two or three steps appears here as two or three amounts):
 
 | 10p | 20p | 40p | 60p | £1 | £1.40 | £2 | £2.40 | £3 | £3.40 | £3.80 | £4 | £5 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
